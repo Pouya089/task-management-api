@@ -43,8 +43,6 @@ public class UserController {
 
     @Operation(summary = "Get all users")
     @ApiResponse(responseCode = "200", description = "Users returned", useReturnTypeSchema = true)
-    @ApiResponse(responseCode = "409", description = "Email already in use",
-            content = @Content(schema = @Schema(implementation = ApiErrorResponse.class)))
     @GetMapping
     public List<UserResponse> getAllUsers() {
         return userService.getAllUsers();
