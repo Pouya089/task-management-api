@@ -1,0 +1,77 @@
+### Create User
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "nan",
+  "email": "nan@gmail.com"
+}
+
+### Update User
+PUT http://localhost:8080/users/1
+Content-Type: application/json
+
+{
+  "name": "Pouya",
+  "email": "pouya.updated3@gmail.com"
+}
+### Get User by ID
+GET http://localhost:8080/users
+
+### Delete User
+DELETE http://localhost:8080/users/3
+
+### Create Task
+POST http://localhost:8080/tasks
+Content-Type: application/json
+
+{
+  "title": "Manegment2",
+  "description": "REST API weiterentwickeln",
+  "status": "TODO",
+  "priority": "LOW",
+  "dueDate": "2026-12-20",
+  "userId": 2
+}
+
+### Get All Tasks
+GET http://localhost:8080/tasks
+### Get Task by ID
+GET http://localhost:8080/tasks/99
+
+### Update Task
+PUT http://localhost:8080/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Spring Boot intensiv lernen",
+  "description": "REST API und Testing weiterentwickeln",
+  "status": "IN_PROGRESS",
+  "priority": "HIGH",
+  "dueDate": "2026-12-25",
+  "userId": 1
+}
+
+### Delete Task
+DELETE http://localhost:8080/tasks/1
+### Get Tasks by User
+GET http://localhost:8080/users/9/tasks
+### Existing User
+GET http://localhost:8080/users/1/tasks
+
+### Non-existing User
+GET http://localhost:8080/users/100/tasks
+### TODO tasks
+GET http://localhost:8080/tasks?status=TODO
+### High priority
+GET http://localhost:8080//tasks?priority=HIGH
+
+
+
+GET /tasks?status=TODO
+
+
+
+GET /tasks?status=TODO&priority=HIGH
+### sorting
+GET http://localhost:8080/tasks?status=TODO&priority=HIGH&sortBy=title&direction=asc
