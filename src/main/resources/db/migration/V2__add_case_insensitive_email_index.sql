@@ -1,0 +1,1 @@
+create unique index uk_users_email_lower on users (lower(email));
