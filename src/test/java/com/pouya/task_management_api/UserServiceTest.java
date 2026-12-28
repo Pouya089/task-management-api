@@ -308,4 +308,26 @@ class UserServiceTest {
 
         verify(userRepository, never()).save(any(User.class));
     }
+
+    @Test
+    void updateUserShouldSkipEmailCheckWhenEmailIsUnchanged() {
+        User existingUser = new User();
+        existingUser.setName("Ali");
+        existingUser.setEmail("ali@gmail.com");
+
+        UpdateUserRequest request = new UpdateUserRequest();
+        request.setName("Ali Updated");
+        request.setEmail("ali@gmail.com");
+
+        when(userRepository.findById(1L))
+                .thenReturn(Optional.of(existingUser));
+        when(userRepository.save(existingUser))
+                .thenReturn(existingUser);
+
+        userService.updateUser(1L, request);
+
+        assertThat(existingUser.getName()).isEqualTo("Ali Updated");
+        verify(userRepository, never()).existsByEmailIgnoreCase(any());
+        verify(userRepository).save(existingUser);
+    }
 }
