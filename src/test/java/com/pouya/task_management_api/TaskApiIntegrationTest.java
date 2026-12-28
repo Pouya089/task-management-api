@@ -135,4 +135,29 @@ class TaskApiIntegrationTest {
 
         assertThat(userRepository.count()).isEqualTo(1);
     }
+
+    @Test
+    void getTasks_shouldSortByPriorityInLogicalOrder() throws Exception {
+        saveTask("Mittel", TaskPriority.MEDIUM);
+        saveTask("Hoch", TaskPriority.HIGH);
+        saveTask("Niedrig", TaskPriority.LOW);
+
+        mockMvc.perform(get("/tasks")
+                        .param("sortBy", "priority")
+                        .param("direction", "desc"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].title").value("Hoch"))
+                .andExpect(jsonPath("$.content[1].title").value("Mittel"))
+                .andExpect(jsonPath("$.content[2].title").value("Niedrig"));
+    }
+
+    private void saveTask(String title, TaskPriority priority) {
+        Task task = new Task();
+        task.setTitle(title);
+        task.setStatus(TaskStatus.TODO);
+        task.setPriority(priority);
+        task.setUser(user);
+        task.setCreatedAt(LocalDateTime.now());
+        taskRepository.save(task);
+    }
 }

@@ -132,11 +132,11 @@ public class TaskController {
 
         Sort.Direction sortDirection = Sort.Direction.fromString(direction);
 
-        Pageable pageable = PageRequest.of(
-                page,
-                size,
-                Sort.by(sortDirection, sortBy)
-        );
+        Sort sort = sortBy.equals("priority")
+                ? Sort.by(sortDirection, "priorityRank").and(Sort.by("id"))
+                : Sort.by(sortDirection, sortBy);
+
+        Pageable pageable = PageRequest.of(page, size, sort);
 
         if (status != null && priority != null) {
             return taskService.getTasksByStatusAndPriority(

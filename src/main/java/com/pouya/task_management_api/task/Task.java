@@ -2,6 +2,7 @@ package com.pouya.task_management_api.task;
 import com.pouya.task_management_api.user.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import org.hibernate.annotations.Formula;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -24,6 +25,8 @@ public class Task {
 
     @Enumerated(EnumType.STRING)
     private TaskPriority priority;
+    @Formula("case priority when 'LOW' then 1 when 'MEDIUM' then 2 when 'HIGH' then 3 end")
+    private Integer priorityRank;
 
     private LocalDate dueDate;
 
